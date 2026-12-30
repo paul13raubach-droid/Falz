@@ -1,0 +1,70 @@
+# Baut Falz für Windows, Mac und Linux und stellt die Dateien als Release bereit.
+name: Falz bauen
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency: falz
+defaults:
+  run:
+    shell: bash
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  vorbereiten:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        run: |
+          tag="v$(jq -r .version app/package.json)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          # Dieselbe Version noch einmal bauen: Die alte Ausgabe wird ersetzt.
+          gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" --draft --title "Falz ${tag#v}" --target "$GITHUB_SHA" --notes "Hinweise zum Installieren stehen auf https://paul13raubach-droid.github.io/Falz/"
+
+  bauen:
+    needs: vorbereiten
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            befehle: npm run build:win && npm run build:linux
+            dateien: dist/Falz-Setup.exe dist/Falz-Linux.AppImage
+          - os: macos-latest
+            befehle: npm run build:mac
+            dateien: dist/Falz-Mac.dmg
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Google-Zugang einsetzen
+        env:
+          ZUGANG: ${{ secrets.GOOGLE_CLIENT_JSON }}
+        run: if [ -n "$ZUGANG" ]; then printf '%s' "$ZUGANG" > google-client.json; else echo "::warning::Das Secret GOOGLE_CLIENT_JSON fehlt. Der direkte Google-Login ist dann nicht eingebaut."; fi
+      - run: npm ci
+      - run: npm test
+      - run: ${{ matrix.befehle }}
+      - name: Mac-App kurz starten
+        if: runner.os == 'macOS'
+        run: |
+          codesign --verify --deep --strict dist/mac-universal/Falz.app
+          dist/mac-universal/Falz.app/Contents/MacOS/Falz --demo --user-data-dir="$RUNNER_TEMP/falz" & pid=$!
+          sleep 12
+          kill -0 $pid || { echo "Falz ist beim Start abgestürzt."; exit 1; }
+          kill $pid
+      - run: gh release upload "${{ needs.vorbereiten.outputs.tag }}" ${{ matrix.dateien }} --clobber
+
+  veroeffentlichen:
+    needs: [vorbereiten, bauen]
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release edit "${{ needs.vorbereiten.outputs.tag }}" --draft=false --latest
