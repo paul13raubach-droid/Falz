@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; font-src 'self'">
+<title>Falz</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="login" class="cover" hidden>
+  <div class="envelope">
+    <div class="letter">
+      <h1>Falz</h1>
+      <div id="step-form">
+        <p class="lead">Deine Mails, aufgeräumt.</p>
+        <p class="error" id="f-error" role="alert" hidden></p>
+        <button type="button" class="primary google" id="b-google"><img src="google-g.svg" alt="">Mit Google anmelden</button>
+        <button type="button" class="second" id="b-mail">Andere E-Mail-Adresse</button>
+        <div class="alt"><button type="button" id="b-cancel" hidden>Zurück</button></div>
+      </div>
+      <div id="step-google" hidden>
+        <p class="lead">Einmal einrichten, dann gehen alle deine Konten.</p>
+        <ol>
+          <li><button type="button" class="link" data-help="project">Projekt anlegen</button> und zum Beispiel „Falz“ nennen.</li>
+          <li><button type="button" class="link" data-help="overview">App-Angaben ausfüllen</button> und als Zielgruppe „Extern“ wählen.</li>
+          <li><button type="button" class="link" data-help="audience">App veröffentlichen</button>, damit die Anmeldung nicht nach sieben Tagen abläuft.</li>
+          <li><button type="button" class="link" data-help="clients">Client erstellen</button>, Typ „Desktop-App“, und die JSON-Datei herunterladen.</li>
+          <li>Die Datei hier auswählen.</li>
+        </ol>
+        <p class="hint">Beim Anmelden warnt Google, weil die App nicht geprüft ist. Klicke dort auf „Erweitert“ und dann auf „Falz öffnen“.</p>
+        <p class="error" id="g-error" role="alert" hidden></p>
+        <button type="button" class="primary" id="g-import">Datei auswählen</button>
+        <div class="alt"><button type="button" id="g-pass">Lieber mit App-Passwort</button><button type="button" class="b-back">Zurück</button></div>
+      </div>
+      <form id="step-pass" hidden autocomplete="off">
+        <p class="lead">Mit E-Mail-Adresse anmelden</p>
+        <label>E-Mail-Adresse<input id="f-email" type="email" required spellcheck="false"></label>
+        <label>Passwort<input id="f-pass" type="password" required></label>
+        <p class="hint" id="p-hint" hidden></p>
+        <label>Dein Name<input id="f-name" spellcheck="false" aria-label="Name, den Empfänger sehen"></label>
+        <fieldset id="f-servers" hidden>
+          <legend>Server deines Anbieters</legend>
+          <div class="pair"><input id="s-imap" placeholder="imap.anbieter.de" aria-label="IMAP-Server" spellcheck="false"><input id="s-imap-port" value="993" inputmode="numeric" aria-label="IMAP-Port"></div>
+          <div class="pair"><input id="s-smtp" placeholder="smtp.anbieter.de" aria-label="SMTP-Server" spellcheck="false"><input id="s-smtp-port" value="465" inputmode="numeric" aria-label="SMTP-Port"></div>
+          <input id="s-user" placeholder="Benutzername, falls abweichend" aria-label="Benutzername, falls abweichend" spellcheck="false">
+        </fieldset>
+        <p class="error" id="p-error" role="alert" hidden></p>
+        <button class="primary" id="p-submit">Anmelden</button>
+        <div class="alt"><button type="button" id="p-manual">Server selbst eintragen</button><button type="button" class="b-back">Zurück</button></div>
+      </form>
+      <div id="step-wait" hidden>
+        <p class="lead">Bestätige die Anmeldung im Browser.</p>
+        <p>Danach geht es hier von selbst weiter.</p>
+        <p class="hint">Google zeigt „Zugriff blockiert“? Dann gilt dein Zugang nur für ein Konto. <button type="button" class="link" id="w-blocked">Für alle Konten einrichten</button></p>
+        <div class="alt"><button type="button" class="b-back">Zurück</button></div>
+      </div>
+    </div>
+    <svg class="front" viewBox="0 0 520 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L260 112 L520 0 V170 H0Z"/><path class="fold" d="M0 170 L206 89 M520 170 L314 89"/></svg>
+  </div>
+</main>
+
+<main id="lock" class="cover" hidden>
+  <div class="envelope">
+    <form class="letter" autocomplete="off">
+      <h1>Gesperrt</h1>
+      <label>Code oder Passwort<input id="u-code" type="password" required></label>
+      <p class="error" id="u-error" role="alert" hidden></p>
+      <button class="primary">Entsperren</button>
+      <div class="alt"><button type="button" id="u-forgot">Code vergessen</button></div>
+    </form>
+    <svg class="front" viewBox="0 0 520 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H520 V170 H0Z"/><path class="fold" d="M0 0 L260 112 L520 0 M0 170 L206 89 M520 170 L314 89"/></svg>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header id="top">
+    <button id="b-new" class="primary">Neue Mail</button>
+    <input id="q" type="search" placeholder="Suchen" aria-label="Mails durchsuchen" spellcheck="false">
+    <div id="notice" role="status" hidden></div>
+    <div id="controls" role="group"><button id="b-ref" class="ic"></button><button id="b-lock" class="ic" hidden></button><button id="b-mute" class="ic"></button><button id="b-set" class="ic"></button></div>
+  </header>
+  <nav id="side"><div id="folders" class="glider"><i class="glide"></i><div id="folder-rows"></div></div><div id="accounts"></div></nav>
+  <section id="mid"><div id="head" hidden></div><div id="list" class="glider" tabindex="-1"><i class="glide"></i><div id="list-rows"></div></div></section>
+  <article id="reader"></article>
+</div>
+
+<section id="settings" hidden aria-label="Einstellungen">
+  <nav id="s-nav" class="glider"><i class="glide"></i><div id="s-rows"></div></nav>
+  <div id="s-body"></div>
+  <button type="button" id="s-close" class="ic" title="Schließen (Esc)" aria-label="Schließen"></button>
+</section>
+
+<form id="compose" hidden aria-label="Neue Mail">
+  <header><b id="c-title"></b><button type="button" id="c-big" class="ic" title="Größer oder kleiner" aria-label="Größer oder kleiner"></button><button type="button" id="c-close" class="ic" title="Schließen und Entwurf behalten (Esc)" aria-label="Schließen und Entwurf behalten"></button></header>
+  <div class="row"><label for="c-to">An</label><input id="c-to" list="people" spellcheck="false"><button type="button" data-show="cc">CC</button><button type="button" data-show="bcc">Blindkopie</button><button type="button" data-show="replyto">Antwort an</button></div>
+  <div class="row" data-row="cc" hidden><label for="c-cc">CC</label><input id="c-cc" list="people" spellcheck="false"></div>
+  <div class="row" data-row="bcc" hidden><label for="c-bcc">Blindkopie</label><input id="c-bcc" list="people" spellcheck="false"></div>
+  <div class="row" data-row="replyto" hidden><label for="c-replyto">Antwort an</label><input id="c-replyto" list="people" spellcheck="false"></div>
+  <div class="row" id="c-fromrow"><label for="c-from">Von</label><select id="c-from"></select></div>
+  <div class="row"><label for="c-subject">Betreff</label><input id="c-subject"></div>
+  <div id="c-tools" role="toolbar" aria-label="Formatierung"></div>
+  <div id="c-paper"><div id="c-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nachricht"></div></div>
+  <div id="c-files"></div>
+  <p class="error" id="c-error" role="alert" hidden></p>
+  <footer><button class="primary" id="c-send">Senden</button><button type="button" id="c-plan" class="btn">Senden planen</button><button type="button" id="c-attach" class="ic"></button><select id="c-sig" aria-label="Signatur"></select><select id="c-style" aria-label="Aussehen der Mail"></select><button type="button" id="c-discard" class="ic"></button></footer>
+  <datalist id="people"></datalist>
+  <div id="c-drop" hidden>Dateien hier ablegen</div>
+</form>
+<div id="pop" hidden></div>
+<dialog id="ask"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="../node_modules/dompurify/dist/purify.min.js"></script>
+<script src="en.js"></script>
+<script src="base.js"></script>
+<script src="keys.js"></script>
+<script src="darken.js"></script>
+<script src="compose.js"></script>
+<script src="settings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

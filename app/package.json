@@ -1,0 +1,89 @@
+{
+  "name": "falz",
+  "productName": "Falz",
+  "version": "0.7.0",
+  "description": "Ein schlichtes E-Mail-Programm für Linux und Windows",
+  "author": "Paul",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build:linux": "node build/check-google.js && electron-builder --linux",
+    "build:win": "node build/check-google.js && electron-builder --win",
+    "build:mac": "node build/check-google.js && electron-builder --mac"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.2",
+    "imapflow": "^2.15.3",
+    "mailparser": "^3.15.17",
+    "nodemailer": "^11.4.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "de.falz.mail",
+    "files": [
+      "src/**",
+      "renderer/**",
+      "build/*.png",
+      "package.json",
+      "google-client.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Network;Email",
+      "icon": "build/icon.png",
+      "executableName": "falz",
+      "artifactName": "Falz-Linux.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "publish": null,
+    "protocols": [
+      {
+        "name": "Mail",
+        "schemes": [
+          "mailto"
+        ]
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "script": "build/installer.nsi",
+      "artifactName": "Falz-Setup.${ext}",
+      "differentialPackage": false,
+      "warningsAsErrors": false
+    },
+    "afterPack": "build/mac-sign.js",
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "hardenedRuntime": false,
+      "artifactName": "Falz-Mac.${ext}",
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "Falz",
+      "backgroundColor": "#000000"
+    }
+  }
+}

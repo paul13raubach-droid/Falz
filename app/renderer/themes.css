@@ -1,0 +1,130 @@
+/* Farben der Designs. paper: Lesebereich, tray: Mailliste, desk: Seitenleiste, post: Akzentfarbe, pick: Auswahl. */
+:root, [data-theme="auto"], [data-theme="post"], [data-theme="nacht"] {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #111927);
+  --tray: light-dark(#f4f6fa, #162133);
+  --desk: light-dark(#e6ebf3, #0c131f);
+  --ink: light-dark(#14223b, #e6ecf6);
+  --soft: light-dark(#56647c, #9aa8c0);
+  --line: light-dark(#dbe1eb, #26344b);
+  --pick: light-dark(#dfe8fb, #22365a);
+  --blue: light-dark(#1d4bc4, #8fb0ff);
+  --post: #ffcc33;
+  --post-ink: #14223b;
+  --post-deep: #c08c0c;
+  --bad: light-dark(#b3261e, #ff9d94);
+}
+[data-theme="post"] { color-scheme: light; }
+[data-theme="nacht"] { color-scheme: dark; }
+
+[data-theme="nebel"] {
+  color-scheme: light;
+  --paper: #fbfdfc;
+  --tray: #eff4f2;
+  --desk: #dde7e3;
+  --ink: #17302a;
+  --soft: #50665f;
+  --line: #d0ddd8;
+  --pick: #d2e8df;
+  --blue: #0d6b52;
+  --post: #1f7a5f;
+  --post-ink: #ffffff;
+  --post-deep: #13543f;
+  --bad: #a82a20;
+}
+
+[data-theme="flieder"] {
+  color-scheme: light;
+  --paper: #fefdff;
+  --tray: #f6f2fb;
+  --desk: #e8e0f4;
+  --ink: #2a1c44;
+  --soft: #655a7a;
+  --line: #ddd3ec;
+  --pick: #e6daf8;
+  --blue: #6a35b8;
+  --post: #7a45c8;
+  --post-ink: #ffffff;
+  --post-deep: #54289a;
+  --bad: #a82348;
+}
+
+[data-theme="koralle"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --tray: #fdf3f3;
+  --desk: #f9e1e2;
+  --ink: #3a1a24;
+  --soft: #7b5661;
+  --line: #f0d2d5;
+  --pick: #fcd9dc;
+  --blue: #b32445;
+  --post: #f0566a;
+  --post-ink: #2b0710;
+  --post-deep: #b82f45;
+  --bad: #a11d1d;
+}
+
+[data-theme="schiefer"] {
+  color-scheme: dark;
+  --paper: #333b47;
+  --tray: #2c333e;
+  --desk: #252b35;
+  --ink: #edf1f6;
+  --soft: #bcc7d4;
+  --line: #465160;
+  --pick: #3c4e5f;
+  --blue: #8fd6c4;
+  --post: #7ccfba;
+  --post-ink: #10251f;
+  --post-deep: #3f8f7c;
+  --bad: #ffaaa0;
+}
+
+[data-theme="wald"] {
+  color-scheme: dark;
+  --paper: #14231c;
+  --tray: #1a2d24;
+  --desk: #0e1a14;
+  --ink: #e7f1ea;
+  --soft: #9db5a6;
+  --line: #2b4437;
+  --pick: #234636;
+  --blue: #a5d98a;
+  --post: #b9dc6a;
+  --post-ink: #17240a;
+  --post-deep: #6f9130;
+  --bad: #ffa596;
+}
+
+[data-theme="club"] {
+  color-scheme: dark;
+  --paper: #1d1328;
+  --tray: #261a34;
+  --desk: #140c1d;
+  --ink: #f3eafa;
+  --soft: #b9a5cb;
+  --line: #3f2d53;
+  --pick: #4c2b63;
+  --blue: #ff9ad5;
+  --post: #ff5fb8;
+  --post-ink: #2a0419;
+  --post-deep: #a82672;
+  --bad: #ff9f9f;
+}
+
+[data-theme="schwarz"] {
+  color-scheme: dark;
+  --paper: #000000;
+  --tray: #0a0a0a;
+  --desk: #000000;
+  --ink: #f2f2f2;
+  --soft: #a6a6a6;
+  --line: #2b2b2b;
+  --pick: #2a2a2a;
+  --blue: #9ec1ff;
+  --post: #f2f2f2;
+  --post-ink: #000000;
+  --post-deep: #8a8a8a;
+  --bad: #ff9d94;
+}
